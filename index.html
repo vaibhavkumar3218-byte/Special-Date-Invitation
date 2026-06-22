@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Premium Invitation ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d4a373;
+            --secondary: #faedcd;
+            --text-dark: #1f2421;
+            --heart-color: rgba(212, 163, 115, 0.25);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fefae0;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* Floating Hearts Animation Background */
+        .hearts-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 1;
+        }
+        .floating-heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 14px;
+            color: var(--heart-color);
+            animation: floatUp 8s linear infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-105vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Container Card */
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(212, 163, 115, 0.15);
+            max-width: 420px;
+            width: 90%;
+            min-height: 380px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.5s ease;
+        }
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: #bd8a5e;
+            margin-bottom: 25px;
+            line-height: 1.3;
+        }
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #bd8a5e;
+            margin-bottom: 20px;
+        }
+        .hidden { display: none !important; }
+
+        /* Premium Buttons */
+        .btn-container { display: flex; gap: 20px; position: relative; margin-top: 25px; width: 100%; justify-content: center; }
+        button {
+            padding: 12px 30px;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .btn-yes { background-color: var(--primary); color: white; box-shadow: 0 5px 15px rgba(212,163,115,0.4); }
+        .btn-yes:hover { transform: translateY(-2px); background-color: #bd8a5e; }
+        .btn-no { background-color: #e5e5e5; color: #7f7f7f; position: absolute; transition: 0.1s ease; }
+
+        /* Premium Date Input */
+        input[type="date"] {
+            padding: 12px 20px;
+            font-size: 16px;
+            border: 1px solid var(--primary);
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            outline: none;
+            color: var(--text-dark);
+            font-family: inherit;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        /* Premium Options Grid */
+        .grid-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        .option-card {
+            background: white;
+            border: 1px solid rgba(212, 163, 115, 0.3);
+            padding: 15px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .option-card:hover {
+            border-color: var(--primary);
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(212,163,115,0.1);
+        }
+        .option-card span.emoji { font-size: 28px; }
+
+        /* Final Summary Text */
+        #summary-text {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.8;
+            margin: 15px 0 25px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Hearts Grid -->
+    <div class="hearts-bg" id="hearts-container"></div>
+
+    <!-- SCREEN 1: Ask Out -->
+    <div id="screen-proposal" class="container">
+        <h1>Will you go on a date with me?</h1>
+        <div class="btn-container" style="height: 50px;">
+            <button class="btn-yes" style="position: absolute; left: 15%;" onclick="nextScreen('screen-calendar')">Yes</button>
+            <button class="btn-no" id="no-btn" style="right: 15%;" onmouseover="moveNoButton()" onclick="moveNoButton()">No</button>
+        </div>
+    </div>
+
+    <!-- SCREEN 2: Calendar -->
+    <div id="screen-calendar" class="container hidden">
+        <h2>Select a Date</h2>
+        <!-- Native Premium date picker allows any month seamlessly -->
+        <input type="date" id="date-picker">
+        <button class="btn-yes" onclick="saveDate()">Continue</button>
+    </div>
+
+    <!-- SCREEN 3: Time Slots -->
+    <div id="screen-time" class="container hidden">
+        <h2>Choose the Hours</h2>
+        <div class="grid-options">
+            <div class="option-card" onclick="saveTime('2:00 PM')">
+                <span class="emoji">☀️</span> 2:00 PM
+            </div>
+            <div class="option-card" onclick="saveTime('7:00 PM')">
+                <span class="emoji">🌆 </span> 7:00 PM
+            </div>
+            <div class="option-card" onclick="saveTime('10:00 PM')">
+                <span class="emoji">🌌</span> 10:00 PM
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 4: Premium Food Menu -->
+    <div id="screen-food" class="container hidden">
+        <h2>What's on the Menu?</h2>
+        <div class="grid-options">
+            <div class="option-card" onclick="saveFood('Italian Fine Dine 🍝')">
+                <span class="emoji">🍝</span> Italian Fine Dine
+            </div>
+            <div class="option-card" onclick="saveFood('Premium Sushi 🍣')">
+                <span class="emoji">🍣</span> Premium Sushi
+            </div>
+            <div class="option-card" onclick="saveFood('Gourmet Burgers 🍔')">
+                <span class="emoji">🍔</span> Gourmet Burgers
+            </div>
+            <div class="option-card" onclick="saveFood('Luxury Desserts 🥞')">
+                <span class="emoji">🥞</span> Luxury Desserts
+            </div>
+        </div>
+    </div>
+
+    <!-- SCREEN 5: Final Screen & Calendar Sync -->
+    <div id="screen-final" class="container hidden">
+        <h1>It's a Date! ✨</h1>
+        <p id="summary-text"></p>
+        <button class="btn-yes" onclick="addToCalendar()">Add to Calendar 📅</button>
+    </div>
+
+    <script>
+        let dateData = "";
+        let timeData = "";
+        let foodData = "";
+
+        // Create Small Floating Hearts Background
+        const heartsContainer = document.getElementById('hearts-container');
+        const heartIcons = ['❤️', '💖', '🤍', '🌸'];
+        for (let i = 0; i < 25; i++) {
+            let heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerText = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 8 + 's';
+            heart.style.fontSize = (Math.random() * 12 + 12) + 'px';
+            heartsContainer.appendChild(heart);
+        }
+
+        function nextScreen(nextId) {
+            document.querySelectorAll('.container').forEach(el => el.classList.add('hidden'));
+            document.getElementById(nextId).classList.remove('hidden');
+        }
+
+        // Running/Moving No Button Feature
+        function moveNoButton() {
+            const noBtn = document.getElementById('no-btn');
+            const container = document.getElementById('screen-proposal');
+            
+            // Generate coordinates inside safe visible area
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        function saveDate() {
+            const dateInput = document.getElementById('date-picker').value;
+            if(!dateInput) {
+                alert("Please select a date 🏷️");
+                return;
+            }
+            dateData = dateInput;
+            nextScreen('screen-time');
+        }
+
+        function saveTime(time) {
+            timeData = time;
+            nextScreen('screen-food');
+        }
+
+        function saveFood(food) {
+            foodData = food;
+            showFinalScreen();
+        }
+
+        function showFinalScreen() {
+            nextScreen('screen-final');
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = new Date(dateData).toLocaleDateString('en-US', options);
+            
+            document.getElementById('summary-text').innerHTML = `
+                Looking forward to spending beautiful time.<br><br>
+                🌹 <b>${formattedDate}</b><br>
+                ✨ <b>${timeData}</b><br>
+                🥂 <b>${foodData}</b>
+            `;
+        }
+
+        // Add Event to Phone/Google Calendar directly
+        function addToCalendar() {
+            const title = encodeURIComponent("Special Date Night 🥂");
+            const details = encodeURIComponent(`Dinner Choice: ${foodData}. Looking forward to it!`);
+            
+            // Formulating Date Time for ICS/Google Format
+            const dateObj = new Date(dateData);
+            const year = dateObj.getFullYear();
+            const month = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const day = String(dateObj.getDate()).padStart(2, '0');
+            
+            let hours = "190000"; // Fallback 7pm
+            if(timeData.includes("2:00 PM")) hours = "140000";
+            if(timeData.includes("10:00 PM")) hours = "220000";
+            
+            const startTime = `${year}${month}${day}T${hours}`;
+            const endTime = `${year}${month}${day}T${parseInt(hours)+2}0000`; // 2 hours event
+
+            // Universal Google Calendar Link
+            const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startTime}/${endTime}&details=${details}`;
+            
+            // Redirecting user to auto add
+            window.open(googleCalendarUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
+
